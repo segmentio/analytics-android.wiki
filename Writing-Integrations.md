@@ -159,7 +159,7 @@ For a user, they way they install your library is by declaring a dependency on y
 
 # ValueMap
 
-Android doesn’t have a native JSON data type. The closest is `JSONObject`, but there were a few limitation using it.
+Android doesn’t have a native JSON data type. The closest is `JSONObject`, but there are significant limitations in using it.
 
 We’ve written an easier implementation, called `ValueMap`. It’s main advantage is that it implements the java [`Map`](http://developer.android.com/reference/java/util/Map.html) interface, so you can choose to work with the APIs you’re already used to.
 
