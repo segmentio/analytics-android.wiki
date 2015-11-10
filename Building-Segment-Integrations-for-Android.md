@@ -1,4 +1,3 @@
-# Building Segment Integrations for analytics-android
 
 We're huge fans of open-source, and we absolutely love getting good contributions to analytics-android! Integrations are available to thousands of Segment customers and we have hundreds of integrations in already in our queue, so it's important that you do the following before writing a new integration.
 
