@@ -165,9 +165,11 @@ We’ve written an easier implementation, called `ValueMap`. It’s main advanta
 
 When reading from a `ValueMap`, it offers a few additional conveniences to work with.
 
-`getString(key)`
-`getInt(key, default)`
-`getBoolean(key, default)`
+* `getString(key)`
+
+* `getInt(key, default)`
+
+* `getBoolean(key, default)`
 
 They handle parsing from JSON to java primitives, and falling back gracefully to your default value if one is not available.
 
