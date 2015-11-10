@@ -182,6 +182,7 @@ By following these recommendations, you’ll make it easier for both customers t
 
 # Publishing
 The integrations should be published to Maven Central. If you aren’t familiar with the process, the following resources should guide you:
+
 1. http://www.sonatype.org/nexus/2015/04/28/how-to-publish-your-open-source-library-to-maven-central/
 
 2. http://inthecheesefactory.com/blog/how-to-upload-library-to-jcenter-maven-central-as-dependency/en
