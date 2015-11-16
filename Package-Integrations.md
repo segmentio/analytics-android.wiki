@@ -50,6 +50,8 @@ Analytics analytics = new Analytics.Builder(context, writeKey)
 <uses-permission android:name="android.permission.INTERNET"/>
 ```
 
+You might need to add more permissions required by bundled integrations. Refer to their documentation for more details.
+
 # Quickstart
 
 The rest of the steps are the [same as before](https://segment.com/docs/libraries/android/quickstart/#step-4-identify-users).
