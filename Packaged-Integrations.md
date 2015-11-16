@@ -55,3 +55,29 @@ You might need to add more permissions required by bundled integrations. Refer t
 # Quickstart
 
 The rest of the steps are the [same as before](https://segment.com/docs/libraries/android/quickstart/#step-4-identify-users).
+
+# Migrating from v3
+
+v4 is an API compatible release, but there are a few additional steps to bundle integrations.
+
+* Add the integration dependencies.
+```groovy
+  compile('com.segment.analytics.android.integrations:google-analytics:8.3.0-SNAPSHOT') {
+    transitive = true
+  }
+  compile('io.branch.segment.analytics.android.integrations:library:1.0.0-RELEASE') {
+    transitive = true
+  }
+  ...
+```
+
+* Register them in your builder when you initialize the SDK.
+
+```java
+Analytics analytics = new Analytics.Builder(context, writeKey)
+  .use(GoogleAnalyticsIntegration.FACTORY)
+  .use(BranchIntegration.FACTORY)
+  ...
+  .build();
+``` 
+
