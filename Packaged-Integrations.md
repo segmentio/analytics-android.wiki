@@ -62,7 +62,7 @@ v4 is an API compatible release, but there are a few additional steps to bundle 
 
 * Add the integration dependencies.
 ```groovy
-  compile('com.segment.analytics.android.integrations:google-analytics:8.3.0-SNAPSHOT') {
+  compile('com.segment.analytics.android.integrations:google-analytics:1.0.0-SNAPSHOT') {
     transitive = true
   }
   compile('io.branch.segment.analytics.android.integrations:library:1.0.0-RELEASE') {
