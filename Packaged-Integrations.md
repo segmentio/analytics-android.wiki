@@ -25,7 +25,7 @@ dependencies {
 This will install *only* the Segment integration. If you need to add more integrations, add them as a dependency manually.
 
 ```groovy
-  compile('com.segment.analytics.android.integrations:google-analytics:8.3.0-SNAPSHOT') {
+  compile('com.segment.analytics.android.integrations:google-analytics:1.0.0-SNAPSHOT') {
     transitive = true
   }
   compile('io.branch.segment.analytics.android.integrations:library:1.0.0-RELEASE') {
