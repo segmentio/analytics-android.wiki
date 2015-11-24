@@ -26,7 +26,7 @@ For testing your integration, we also have a few utility classes in the `test` a
 ```
     testCompile 'com.segment.analytics.android:analytics-tests:4.0.0-SNAPSHOT'
 
-Note: while this is in beta, the package API will be released as a snapshot, so you’ll need to add the snapshot repository.
+    // Note: while this is in beta, the package API will be released as a snapshot, so you’ll need to add the snapshot repository.
     repositories {
       mavenCentral()
       maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
