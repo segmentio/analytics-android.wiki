@@ -19,7 +19,7 @@ To access the Segment Packaged API, you’ll need to declare a dependency on our
 
     provided 'com.segment.analytics.android:analytics:4.0.0-SNAPSHOT'
 
-We’ll notify partners when there changes to our integration API. We won’t make any incompatible changes, but we may add new features.
+We’ll notify partners when there are changes to our integration API. We won’t make any incompatible changes, but we may add new features.
 
 For testing your integration, we also have a few utility classes in the `test` artifact.
 
@@ -148,7 +148,7 @@ For example, here’s an SDK that only cares about the `identify` method.
     }
 ```
 
-For a user, they way they install your library is by declaring a dependency on your integration and by registering the factory class in their builder.
+For a user, the way they install your library is by declaring a dependency on your integration and by registering the factory class in their builder.
 
  `compile ‘example:segment-integration:1.2.0’`
 
@@ -174,13 +174,13 @@ When reading from a `ValueMap`, it offers a few additional conveniences to work 
 They handle parsing from JSON to java primitives, and falling back gracefully to your default value if one is not available.
 
 # Recommendations
-As we mentioned, there aren’t too many hard and fast rules, integrations are very flexible. aren’t any rules for naming classes, but we have few recommendations.
+As we mentioned, there aren’t too many hard and fast rules, integrations are very flexible. Similarly, there aren’t any rules for naming classes, but we have a few recommendations.
 
-1. Name your integration class `{YOUR_SERVICE}Integration.java`; e.g. `MixpanelIntegration` or `FlurryIntegration`.
+1. Name your integration class `{YOUR_SERVICE}Integration.java`; e.g. `MixpanelIntegration.java` or `FlurryIntegration.java`.
 2. Expose a `public static final` field for your Factory class.
 3. Follow the structure in the sample repo.
 
-By following these recommendations, you’ll make it easier for both customers to pull in your integration, and make it easier to update your integration. We have some internal tooling that will allow us to make PRs to your repositories whenever we release and update to our core SDK.
+By following these recommendations, you’ll make it easier for both customers to pull in your integration, and for you to update your integration. We have some internal tooling that will allow us to make PRs to your repositories whenever we release and update to our core SDK.
 
 # Publishing
 The integrations should be published to Maven Central. If you aren’t familiar with the process, the following resources should guide you:
