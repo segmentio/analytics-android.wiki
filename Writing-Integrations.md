@@ -183,6 +183,10 @@ As we mentioned, there aren’t too many hard and fast rules, integrations are v
 2. Expose a `public static final` field for your Factory class.
 3. Follow the structure in the sample repo.
 
+One hard-and-fast rule we do adhere to is the requirement that *your app's settings should be set up to be served via Segment's CDN*. This allows customers to update their implementations on the fly without having to redeploy their application. Unless there is a significant technical reason that would impact the user experience more than *not* having their settings in the Segment UI, we don't approve apps structured to require hard-coded settings - this would go against our core product value of making turning on new integrations easy and code free.
+
+Finally, conduct your own code review before submitting your app to us! This will reduce our reply time and help get your integration released more quickly.
+
 By following these recommendations, you’ll make it easier for both customers to pull in your integration, and for you to update your integration. We have some internal tooling that will allow us to make PRs to your repositories whenever we release and update to our core SDK.
 
 # Publishing
