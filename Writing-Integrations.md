@@ -1,4 +1,3 @@
-
 We're huge fans of open-source, and we absolutely love getting good contributions to analytics-android! Integrations are available to thousands of Segment customers and we have hundreds of integrations already in our queue, so it's important that you do the following before writing a new integration.
 
 Agree to the [Segment Platform Partners Agreement](https://segment.com/docs/legal/partnersagreement/) which is necessary to make contributions to Segment Integrations.
@@ -11,13 +10,15 @@ Android integrations are written as [Android Libraries](http://tools.android.com
 
 Since the integrations are decoupled from our library, you are free to use whatever IDE, build system, folder structure you wish. The only requirement is that integrations be uploaded to Maven Central or jCenter to make it easier for mutual customers to add your integration.
 
-You can see an example for the [Mixpanel android integration](https://github.com/segment-integrations/analytics-android-integration-mixpanel). Feel free to clone the repository, and replace references to Mixpanel with your own SDK.
+You can see an example for the partner-built [Leanplum android integration](https://github.com/Leanplum/Leanplum-Segment-Android). Feel free to clone the repository, and replace references to Leanplum with your own SDK.
+
+You'll need to use your own namespace for your library package - not Leanplum's, nor Segment's. :)
 
 # Dependencies
 
 To access the Segment Packaged API, you’ll need to declare a dependency on our library.
 
-    provided 'com.segment.analytics.android:analytics:4.0.0-SNAPSHOT'
+    provided 'com.segment.analytics.android:analytics:4.0.0'
 
 We’ll notify partners when there are changes to our integration API. We won’t make any incompatible changes, but we may add new features.
 
@@ -26,12 +27,14 @@ For testing your integration, we also have a few utility classes in the `test` a
 ```
     testCompile 'com.segment.analytics.android:analytics-tests:4.0.0-SNAPSHOT'
 
-    // Note: while this is in beta, the package API will be released as a snapshot, so you’ll need to add the snapshot repository.
+    // Note: If you're using a beta version of Segment's library, the package API will be released as a snapshot, so you’ll need to add the snapshot repository.
     repositories {
       mavenCentral()
       maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
     }
 ```
+
+You can find examples of SDK tests in any of Segment's Android repositories. These are all open source at https://github.com/segment-integrations.
 
 # Integration API
 There are three important classes when it comes to writing an integration.
@@ -42,7 +45,7 @@ There are three important classes when it comes to writing an integration.
 The `Analytics` class is our public facing API for customers. For integrations, it contains a few key things:
 
 1. The application `Context` object
-2. A `Logger` implementation that can be specifically used by your integration.
+2. A [`Logger` implementation](https://github.com/segmentio/analytics-android/blob/master/analytics/src/main/java/com/segment/analytics/integrations/Logger.java) that can be specifically used by your integration.
 
 The `Logger` is where you should log all transformations made by our SDK (in verbose mode), so that users can clearly see what’s going on under the covers.
 
@@ -122,9 +125,9 @@ All integrations extend from an abstract class called `Integration`.
     }
 ```
 
-Our SDK calls methods on these integrations with whatever data our users have provided. You should override the methods you are interested in.
+Our SDK calls methods on these integrations with whatever data our users have provided. You should override the methods you are interested in. 
 
-For example, here’s an SDK that only cares about the `identify` method.
+You can feel free to not include unused methods in your Android library. For example, here’s an SDK that only cares about the `identify` method.
 
 ```java
     public class ExampleIntegration extends Integration {
