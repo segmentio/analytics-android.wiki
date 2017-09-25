@@ -4,6 +4,8 @@ Agree to the [Segment Platform Partners Agreement](https://segment.com/docs/lega
 
 Apply to be a Segment partner: https://segment.com/partners/.
 
+We'll review your application and contact you with more information on whether you've been approved, on building out your integration library, and with a few more forms to fill out.
+
 # Getting Setup
 
 Android integrations are written as [Android Libraries](http://tools.android.com/tech-docs/new-build-system/user-guide#TOC-Creating-a-Library-Project). If you have your own SDK, this would be the same.
